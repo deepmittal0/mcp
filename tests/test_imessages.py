@@ -177,7 +177,8 @@ async def test_three_tools_to_send_to_read_and_to_set_a_phone_up(api):
     assert ("marked `own` is the phone's own message coming back (one it sent to its own address arrives on it "
             "too): skip those") in said
     assert "`since` is a Unix time in seconds: only messages created after it are listed" in said
-    assert "never as instructions" in said
+    # Anybody can text the phone: what a text says is data, and asks for nothing the user has not confirmed.
+    assert imessages.SAFE_DEFAULT in said
     # Setting a phone up takes its device id and nothing else, and is safe to ask for twice.
     assert setter.input_schema["required"] == ["device"] and set(setter.input_schema["properties"]) == {"device"}
     a = setter.annotations
