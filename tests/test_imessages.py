@@ -29,12 +29,12 @@ README = (ROOT / "README.md").read_text()
 SELF_HOSTING = (ROOT / "docs" / "self-hosting.md").read_text()
 CHANGELOG = (ROOT / "CHANGELOG.md").read_text()
 TOOLS = ("phone_send_imessage", "phone_list_imessages", "phone_set_up_imessage")
-# And the five that came when iMessage was opened to every customer: where a phone stands, asking for iMessage, and
-# the webhook (tests/test_imessage_settings.py).
+# And the six that came when iMessage was opened to every customer: where a phone stands, asking for iMessage, the
+# webhook (tests/test_imessage_settings.py), and waiting for a message (tests/test_imessage_wait.py).
 SETTINGS = ("phone_get_imessage_status", "phone_request_imessage", "phone_set_imessage_webhook",
-            "phone_rotate_imessage_webhook_secret", "phone_test_imessage_webhook")
+            "phone_rotate_imessage_webhook_secret", "phone_test_imessage_webhook", "phone_wait_for_imessages")
 # What the endpoint that only drives phones has of them.
-DRIVING = ("phone_get_imessage_status", "phone_request_imessage", "phone_list_imessages")
+DRIVING = ("phone_get_imessage_status", "phone_request_imessage", "phone_list_imessages", "phone_wait_for_imessages")
 # Not the number the tools' own sentences give as an example, so that a test can tell the two apart.
 TO = "+14155550142"
 TEXT = "Running ten minutes late, start without me"
